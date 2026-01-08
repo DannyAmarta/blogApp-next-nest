@@ -7,15 +7,14 @@ import { hash } from 'argon2';
 @Injectable()
 export class UserService {
   constructor(private prisma: PrismaService) {}
-  async create(createUserInput: CreateUserInput) {
-    const { password, ...user } = createUserInput;
+  async create(createUserInput: CreateUserInput){
+    const {password, ...user} = createUserInput;
     const hashedPassword = await hash(password);
-
-    return await this.prisma.user.create({
-      data: {
+    return this.prisma.user.create({
+      data:{
         password: hashedPassword,
-        ...user,
-      },
-    });
+        ...user
+      }
+    })
   }
 }

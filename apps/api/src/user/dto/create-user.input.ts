@@ -3,18 +3,15 @@ import { IsEmail } from 'class-validator';
 
 @InputType()
 export class CreateUserInput {
-  @Field(() => String)
-  name: string;
-
+  @Field(()=>String) // btw ini valid coy tapi ga wajib
+  name:string;
   @Field()
-  password: string;
-
+  password:string;
   @Field()
   @IsEmail()
-  email: string;
-
-  @Field({ nullable: true })
-  bio?: string;
-  @Field({ nullable: true })
-  avatar?: string;
+  email:string;
+  @Field({nullable: true})
+  bio?:string;
+  @Field({nullable:true})
+  avatar?:string;
 }
