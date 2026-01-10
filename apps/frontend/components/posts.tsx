@@ -1,9 +1,12 @@
 import { Post } from '@/lib/types/modelTypes.d';
 import React from 'react'
 import PostCard from './postCard';
+import Pagination from './pagination';
 
 type Props = {
-    posts: Post[];
+  posts: Post[];
+  currentPage: number;
+  totalPages: number;
 }
 
 export default function Posts(props: Props) {
@@ -16,7 +19,11 @@ export default function Posts(props: Props) {
         <div className='grid grid-cols-1 md:grid-col-3 gap-6'>
           {props.posts.map(post => <PostCard key={post.id} {...post}/>)}
         </div>
-        
+      <Pagination 
+        className='mt-4'
+        currentPage={props.currentPage} 
+        totalPages={props.totalPages}
+      />
     </section>
   )
 }
