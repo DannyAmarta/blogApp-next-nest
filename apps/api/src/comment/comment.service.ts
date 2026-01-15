@@ -6,54 +6,36 @@ import { DEFAULT_PAGE_SIZE } from 'src/constants';
 
 @Injectable()
 export class CommentService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(private readonly prisma:PrismaService) {}
   async findOneByPost({
-    postId,
-    take,
-    skip,
-  }: {
-    postId: number;
-    take?: number;
-    skip?: number;
-  }) {
+    postId, 
+    take, 
+    skip
+  }: { 
+    postId: number; 
+    take?: number; 
+    skip?: number 
+  }){
     return await this.prisma.comment.findMany({
-      where: {
+      where:{
         postId,
       },
-      include: {
-        author: true,
+      include:{
+        author: true
       },
-      orderBy: {
-        createdAt: 'desc',
+      orderBy:{
+        createdAt:"desc"
       },
       skip: skip ?? 0,
-      take: take ?? DEFAULT_PAGE_SIZE,
-    });
+      take: take ?? DEFAULT_PAGE_SIZE
+    })
   }
 
-  async count(postId: number) {
+  async count(postId: number){
     return await this.prisma.comment.count({
-      where: {
-        postId,
-      },
-    });
-  }
-
-  async create(createCommentInput: CreateCommentInput, authorId: number) {
-    return await this.prisma.comment.create({
-      data: {
-        content: createCommentInput.content,
-        post: {
-          connect: {
-            id: createCommentInput.postId,
-          },
-        },
-        author: {
-          connect: {
-            id: authorId,
-          },
-        },
-      },
-    });
+      where:{
+        postId
+      }
+    })
   }
 }

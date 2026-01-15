@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import React from 'react'
 import SignInForm from './_components/signInForm'
+import { Button } from '@/components/ui/button'
+import { BACKEND_URL } from '@/lib/constants'
 
 export default function Page() {
   return (
@@ -8,6 +10,9 @@ export default function Page() {
         <h1 className="text-center text-2xl font-bold mb-4">Sign In Page</h1>
         <SignInForm/>
         <Link href={"/auth/forgot"}>Forgot Your Password?</Link>
+        <Button>
+          <a href={`${BACKEND_URL}/auth/google/login`}>Sign In With Google</a>
+        </Button>
     </div>
   )
 }
