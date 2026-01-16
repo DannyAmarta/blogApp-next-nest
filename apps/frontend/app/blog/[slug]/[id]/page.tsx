@@ -3,6 +3,9 @@ import Image from 'next/image';
 import React from 'react'
 import DOMPurify from 'dompurify'
 import SanitizedContent from './_components/sanitizedContent';
+import { getSession } from '@/lib/session';
+import Comments from './_components/comments';
+import Like from './_components/like';
 
 type Props = {
   params: {
@@ -13,6 +16,7 @@ type Props = {
 const PostPage = async ({ params }: Props) => {
   const postId = (await params).id
   const post = await fetchPostById(+postId)
+  const session = await getSession()
 
   return (
     <main className="container mx-auto px-4 py-8 mt-16">
@@ -31,7 +35,9 @@ const PostPage = async ({ params }: Props) => {
 
       <SanitizedContent content={post.content}/>
 
+      <Like postId={post.id} user={session?.user}/>
       {/* Nanti ini buat post comment */}
+      <Comments user={session?.user} postId={post.id}/>
     </main>
   )
 }

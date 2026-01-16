@@ -35,4 +35,14 @@ export class CommentResolver{
   postCommentCount(@Args("postId", { type: () => Int!}) postId: number){
     return this.commentService.count(postId)
   }
+
+  @UseGuards(JwtAuthGuard)
+  @Mutation(() => CommentEntity)
+  createComment(
+    @Context() Context,
+    @Args("createCommentInput") createCommentInput: CreateCommentInput
+  ){
+    const authorId = Context.req.user.id
+    return this.commentService.create(createCommentInput, authorId)
+  }
 }

@@ -4,6 +4,7 @@ import "./globals.css";
 import DesktopNavbar from "@/components/desktopNavbar";
 import Navbar from "@/components/navbar";
 import NavbarContainer from "@/components/navbarContainer";
+import { Toaster } from "@/components/ui/sonner";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -34,6 +35,7 @@ export default function RootLayout({
           <Navbar/>
         </NavbarContainer>
         {children}
+        <Toaster/>
       </body>
     </html>
   );

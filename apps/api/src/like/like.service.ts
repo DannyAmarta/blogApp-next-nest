@@ -6,50 +6,51 @@ import { PrismaService } from 'src/prisma/prisma.service';
 @Injectable()
 export class LikeService {
   constructor(private readonly prisma: PrismaService) {}
-  async likePost({ postId, userId }: { postId: number; userId: number }) {
-    try {
-      return !!(await this.prisma.like.create({
-        data: {
+
+  async likePost({postId, userId}: { postId: number; userId: number }) {
+    try{
+      return !!await this.prisma.like.create({// !! await kita bakal return boolean kalo try true kalo masuk err catch false
+        data:{
           userId,
-          postId,
-        },
-      }));
+          postId
+        }
+      })
     } catch (err) {
-      throw new BadRequestException('You have already liked this post');
+      throw new BadRequestException('You have already liked this post')
     }
   }
-
-  async unlikePost({ postId, userId }: { postId: number; userId: number }) {
-    try {
+  
+  async unlikePost({postId, userId}: { postId: number; userId: any; }) {
+    try{
       await this.prisma.like.delete({
-        where: {
-          userId_postId: {
+        where:{
+          userId_postId:{
             userId,
-            postId,
-          },
-        },
-      });
+            postId
+          }
+        }
+      })
       return true;
-    } catch (err) {
-      throw new BadRequestException('Like not found');
+    } catch(err){
+      throw new BadRequestException('Like not found')
     }
   }
 
   async getPostLikesCount(postId: number) {
     return await this.prisma.like.count({
-      where: {
-        postId,
-      },
-    });
+      where:{
+        postId
+      }
+    })
   }
 
-  async userLikedPost({ postId, userId }: { postId: number; userId: number }) {
+  async userLikedPost({postId, userId}: { postId: number; userId: number; }) {
     const like = await this.prisma.like.findFirst({
-      where: {
+      where:{
         postId,
-        userId,
-      },
-    });
-    return !!like;
+        userId
+      }
+    })
+    return !!like
   }
 }

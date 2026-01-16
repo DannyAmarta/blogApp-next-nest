@@ -32,4 +32,26 @@ export class PostResolver {
   getPostById(@Args('id', {type:()=>Int}) id: number){
     return this.postService.findOne(id)
   }
+
+  @UseGuards(JwtAuthGuard)
+  @Query(() => [Post])
+  async getUserPost(
+    @Context() context,
+    @Args('skip', {nullable: true, type: () => Int}) skip?: number,
+    @Args('take', {nullable: true, type: () => Int}) take?: number,
+  ){
+    const userId = context.user.id
+    return await this.postService.findByUser({
+      userId, 
+      skip: skip ?? 0, 
+      take: take ?? DEFAULT_PAGE_SIZE
+    })
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Query(()=>Int)
+  async userPostCount(@Context() context){
+    const userId = context.user.id
+    return await this.postService.userPostCount(userId)
+  }
 }

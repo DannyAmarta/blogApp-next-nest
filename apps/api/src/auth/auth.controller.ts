@@ -22,7 +22,7 @@ export class AuthController {
     res.redirect(`
       http://localhost:3000/api/auth/google/callback?
       userId=${userData.id}
-      &name=${userData.id}
+      &name=${userData.name}
       &avatar=${userData.avatar}
       &accessToken=${userData.accessToken}
       `

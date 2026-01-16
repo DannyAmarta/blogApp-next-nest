@@ -67,3 +67,47 @@ export const GET_POST_COMMENTS = gql`
         postCommentCount(postId: $postId)
     }
 `
+
+export const CREATE_COMMENT_MUTATION = gql`
+    mutation createComment($input: CreateCommentInput!){
+        createCommentInput(createCommentInput: $input){
+            id
+        }
+    }
+`
+
+export const POST_LIKES = gql`
+    query PostLikeData($postId: Int!){
+        postLikesCount(postId:$postId)
+        userLikedPost(postId:$postId)
+    }
+`
+export const LIKE_POST_MUTATION = gql`
+    mutation LikePost($postId: Int!){
+        likePost(postId: $postId)
+    }
+`
+export const UNLIKE_POST_MUTATION = gql`
+    mutation UnLikePost($postId: Int!){
+        unlikePost(postId: $postId)
+    }
+`
+export const GET_USER_POSTS = gql`
+    query GetUserPosts($skip: Int, $take: Int){
+        getUserPosts(skip: $skip, take: $take){
+            id
+            title
+            slug
+            thumbnail
+            published
+            createdAt
+            content
+            _count {
+                likes
+                comments
+            }
+        }
+        userPostCOunt
+    }
+
+`
