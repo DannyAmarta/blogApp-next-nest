@@ -40,7 +40,7 @@ export class PostResolver {
     @Args('skip', {nullable: true, type: () => Int}) skip?: number,
     @Args('take', {nullable: true, type: () => Int}) take?: number,
   ){
-    const userId = context.user.id
+    const userId = context.req.user.id
     return await this.postService.findByUser({
       userId, 
       skip: skip ?? 0, 
@@ -51,7 +51,37 @@ export class PostResolver {
   @UseGuards(JwtAuthGuard)
   @Query(()=>Int)
   async userPostCount(@Context() context){
-    const userId = context.user.id
+    const userId = context.req.user.id
     return await this.postService.userPostCount(userId)
   }
+
+  @UseGuards(JwtAuthGuard)
+  @Query(()=>Post)
+  createPost(
+    @Context() context, 
+    @Args("createPostInput") createPostInput: CreatePostInput
+  ){
+    const authorId = context.req.user.id
+    return this.postService.create({ createPostInput, authorId })
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Mutation(()=>Post)
+  updatePost(
+    @Context() context,
+    @Args('updatePostInput') updatePostInput: UpdatePostInput
+  ){
+    const userId = context.req.user.id;
+    return this.postService.update({userId, updatePostInput})
+  }
+  
+  @Mutation(()=>Boolean)
+  deletePost(
+    @Context() context, 
+    @Args("postId", {type:()=>Int}) postId: number
+  ){
+    const userId = context.req.user.id;
+    return this.postService.delete({postId, userId})
+  }
+  
 }
