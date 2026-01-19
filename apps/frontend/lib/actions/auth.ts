@@ -8,7 +8,7 @@ import { SignUpFormSchema } from "../zodSchemas/signUpFormSchema";
 import { print } from "graphql";
 import { LoginFormSchema } from "../zodSchemas/loginFormSchema";
 import { revalidatePath } from "next/cache";
-import { createSession } from "../session";
+import { createSession } from "../session.server";
 
 export async function signUp(
     state: SignUpFormState | undefined,

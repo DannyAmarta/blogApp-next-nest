@@ -1,4 +1,5 @@
-import { SessionUser } from '@/lib/session';
+"use client"
+import { SessionUser } from '@/lib/session.server';
 import React from 'react'
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { getPostLikeData, likePost, unlikePost } from '@/lib/actions/like';

@@ -6,8 +6,9 @@ import { DEFAULT_PAGE_SIZE } from '@/lib/constants'
 import CommentCard from './commentCard'
 import CommentPagination from './commentPagination'
 import CommentCardSkeleton from './commentCardSkeleton'
-import { SessionUser } from '@/lib/session'
+import { SessionUser } from '@/lib/session.server'
 import AddComment from './addComment'
+import { CommentEntity } from '@/lib/types/modelTypes.d'
 
 type Props = {
     postId: number
@@ -16,8 +17,14 @@ type Props = {
 
 const Comments = ({ postId, user }: Props) => {
     const [page, setPage] = useState(1);
-    const {data, isLoading} = useQuery({
+    const {data, isLoading, refetch} = useQuery({
         queryKey: ["GET_POST_COMMENTS", postId, page],
+        // queryFn: async () => {
+        //     const res = await fetch(`/commentApi/${postId}`, {
+        //     headers: { page: page.toString() },
+        // })
+        //     return res.json()
+        // }
         queryFn: async () => await getPostComments({ 
             postId, 
             skip: (page - 1) * DEFAULT_PAGE_SIZE,
@@ -29,12 +36,12 @@ const Comments = ({ postId, user }: Props) => {
   return (
     <div className="p-2 rounded-md shadow-md">
         <h6 className="text-lg text-slate-700">Comments</h6>
-        {!!user && <AddComment user={user} postId={postId}/>}
+        {!!user && <AddComment user={user} postId={postId} refetch={refetch} />}
         <div className='flex flex-col gap-4'>
             {isLoading? 
             Array.from({length:12}).map((_, index) => <CommentCardSkeleton key={index}/>)
             :
-            data?.comments.map((comment) => <CommentCard key={comment.id} comment={comment}/>)
+            data?.comments.map((comment: CommentEntity) => <CommentCard key={comment.id} comment={comment}/>)
             }
         </div>
         <CommentPagination 

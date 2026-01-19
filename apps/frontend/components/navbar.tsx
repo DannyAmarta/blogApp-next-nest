@@ -1,5 +1,4 @@
-"use client";
-import { getSession } from '@/lib/session';
+import { getSession } from '@/lib/session.server';
 import Link from 'next/link'
 import React from 'react'
 import SignInPanel from './signInPanel';
@@ -22,10 +21,10 @@ const Navbar = async (props: Props) => {
         <Link href="#contact" className="">
           Contact
         </Link>
-        {session && session.user? (
+        {session && session.user ? (
           <Profile user={session.user} />
-          ):( 
-          <SignInPanel/>
+        ) : (
+          <SignInPanel />
         )}
       </div>
     </>

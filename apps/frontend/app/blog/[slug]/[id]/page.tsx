@@ -3,7 +3,7 @@ import Image from 'next/image';
 import React from 'react'
 import DOMPurify from 'dompurify'
 import SanitizedContent from './_components/sanitizedContent';
-import { getSession } from '@/lib/session';
+import { getSession } from '@/lib/session.server';
 import Comments from './_components/comments';
 import Like from './_components/like';
 

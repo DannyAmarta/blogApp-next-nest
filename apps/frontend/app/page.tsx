@@ -2,7 +2,7 @@ import Hero from "@/components/hero";
 import Posts from "@/components/posts";
 import { fetchPosts } from "@/lib/actions/postAction";
 import { DEFAULT_PAGE_SIZE } from "@/lib/constants";
-import { getSession } from "@/lib/session";
+import { getSession } from "@/lib/session.server";
 import Image from "next/image";
 
 type Props = {

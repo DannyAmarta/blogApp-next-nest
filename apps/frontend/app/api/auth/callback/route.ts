@@ -1,5 +1,5 @@
 import { BACKEND_URL } from "@/lib/constants";
-import { createSession } from "@/lib/session";
+import { createSession } from "@/lib/session.server";
 import { redirect } from "next/navigation";
 import { NextResponse } from "next/server";
 

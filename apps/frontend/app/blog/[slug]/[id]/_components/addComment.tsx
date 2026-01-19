@@ -4,10 +4,9 @@ import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '@/components/
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { saveComment } from '@/lib/actions/commentAction'
-import { SessionUser } from '@/lib/session'
+import { SessionUser } from '@/lib/session.server'
 import { CommentEntity } from '@/lib/types/modelTypes.d'
 import { cn } from '@/lib/utils'
-import Error from 'next/error'
 import React, { useActionState, useEffect } from 'react'
 import { RefetchOptions, QueryObserverResult } from "@tanstack/react-query";
 import { toast } from 'sonner'

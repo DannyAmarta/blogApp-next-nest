@@ -1,4 +1,4 @@
-import { SessionUser } from "@/lib/session";
+import { SessionUser } from "@/lib/session.server";
 import { Popover } from "@radix-ui/react-popover";
 import { PopoverContent, PopoverTrigger } from "./ui/popover";
 import { Avatar } from "@radix-ui/react-avatar";

@@ -62,23 +62,13 @@ type Query {
   posts(skip: Float, take: Float): [Post!]!
   postCount: Int!
   getPostById(id: Int!): Post!
-  getUserPosts(skip: Int, take: Int): [Post!]!
+  getUserPost(skip: Int, take: Int): [Post!]!
   userPostCount: Int!
+  createPost(createPostInput: CreatePostInput!): Post!
   getPostComments(postId: Int!, take: Int = 12, skip: Int = 0): [CommentEntity!]!
   postCommentCount(postId: Int!): Int!
   postLikesCount(postId: Int!): Int!
   userLikedPost(postId: Int!): Boolean!
-}
-
-type Mutation {
-  createPost(createPostInput: CreatePostInput!): Post!
-  updatePost(updatePostInput: UpdatePostInput!): Post!
-  deletePost(postId: Int!): Boolean!
-  createUser(createUserInput: CreateUserInput!): User!
-  createComment(createCommentInput: CreateCommentInput!): CommentEntity!
-  likePost(postId: Int!): Boolean!
-  unlikePost(postId: Int!): Boolean!
-  signIn(signInInput: SignInInput!): AuthPayload!
 }
 
 input CreatePostInput {
@@ -87,6 +77,16 @@ input CreatePostInput {
   thumbnail: String
   tags: [String!]!
   published: Boolean!
+}
+
+type Mutation {
+  updatePost(updatePostInput: UpdatePostInput!): Post!
+  deletePost(postId: Int!): Boolean!
+  createUser(createUserInput: CreateUserInput!): User!
+  createComment(createCommentInput: CreateCommentInput!): CommentEntity!
+  likePost(postId: Int!): Boolean!
+  unlikePost(postId: Int!): Boolean!
+  signIn(signInInput: SignInInput!): AuthPayload!
 }
 
 input UpdatePostInput {

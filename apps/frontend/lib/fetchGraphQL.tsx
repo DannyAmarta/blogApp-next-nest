@@ -1,5 +1,5 @@
 import { BACKEND_URL } from "./constants"
-import { getSession } from "./session";
+import { getSession } from "./session.server";
 
 export const fetchGraphQL= async (query: string, variables?: {}) => {
     const response = await fetch(`${BACKEND_URL}/graphql`, {
